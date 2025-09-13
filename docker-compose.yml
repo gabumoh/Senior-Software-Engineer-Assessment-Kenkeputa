@@ -1,0 +1,30 @@
+services:
+  api:
+    build: .
+    container_name: restaurant_api
+    restart: always
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@db:5432/restaurants
+      PORT: 3000
+    ports:
+      - "3000:3000"
+    command: npm run start
+
+  db:
+    image: postgres:15
+    container_name: restaurant_db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: restaurants
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d
+
+volumes:
+  pgdata:
