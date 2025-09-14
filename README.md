@@ -29,8 +29,8 @@ A Node.js + TypeScript API for finding nearby restaurants using PostgreSQL with 
 ### 1. Clone repo
 
 ```bash
-git clone https://github.com/your-username/restaurants-api.git
-cd restaurants-api
+git clone https://github.com/gabumoh/Senior-Software-Engineer-Assessment-Kenkeputa.git
+cd Senior-Software-Engineer-Assessment-Kenkeputa
 ```
 
 ### 2. Install dependencies
